@@ -1,12 +1,9 @@
+-- Grounded in escapex-gate (contracts/core/BaseDappContract.sol, contracts/interfaces/IBaseDapp.sol, test/BaseDappContract.t.sol)
 namespace LeanVerify
-
-structure Wallet where
-  balance : Nat
+def escapex_gateUnitCostWei : Nat := 100000
+def escapex_gateMaxCap : Nat := 10000
+def escapex_gateDecimals : Nat := 18
+inductive EscapexGateErr where
+  | ok | unauthorized | reentrancyDetected | zeroAddress | underpaid | capExceeded
   deriving Repr, DecidableEq
-
-structure ProtocolState where
-  totalSupply : Nat
-  vaultBalance : Nat
-  deriving Repr, DecidableEq
-
 end LeanVerify
